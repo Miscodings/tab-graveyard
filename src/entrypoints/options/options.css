@@ -1,0 +1,211 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #07070f;
+  --surface: #0e0e1c;
+  --border: rgba(139, 92, 246, 0.15);
+  --purple: #8b5cf6;
+  --text: #e8e8f4;
+  --text-dim: rgba(232, 232, 244, 0.5);
+  --text-muted: rgba(232, 232, 244, 0.25);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.options-page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* Header */
+.options-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.logo { font-size: 40px; }
+.options-header h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.subtitle { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
+.saved-badge {
+  margin-left: auto;
+  font-size: 12px;
+  color: #6ee7b7;
+  background: rgba(110, 231, 183, 0.1);
+  border: 1px solid rgba(110, 231, 183, 0.2);
+  padding: 4px 10px;
+  border-radius: 6px;
+  animation: fadeIn 0.2s;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Sections */
+.options-body { display: flex; flex-direction: column; gap: 24px; }
+.options-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.options-section--danger { border-color: rgba(255, 60, 60, 0.2); }
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.options-section--danger .section-title { color: rgba(255, 120, 120, 0.6); border-color: rgba(255, 60, 60, 0.15); }
+.section-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 20px; }
+.section-note { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+.section-note code { background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; font-family: monospace; font-size: 11px; color: #a78bfa; }
+
+/* Fields */
+.field { display: flex; align-items: center; gap: 24px; justify-content: space-between; }
+.field-text { flex: 1; min-width: 0; }
+.field-label { display: block; font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+.field-description { display: block; font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+.field-control { flex-shrink: 0; }
+
+/* Controls */
+.input-with-unit { display: flex; align-items: center; gap: 8px; color: var(--text-dim); font-size: 13px; }
+.number-input {
+  width: 70px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.number-input:focus { border-color: rgba(139,92,246,0.5); background: rgba(139,92,246,0.06); }
+
+.slider-with-value { display: flex; align-items: center; gap: 12px; }
+.slider {
+  width: 160px;
+  accent-color: var(--purple);
+  cursor: pointer;
+}
+.slider-value { font-size: 13px; font-weight: 700; color: var(--purple); min-width: 40px; text-align: right; }
+
+/* Toggle */
+.toggle {
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  padding: 0;
+}
+.toggle--on { background: rgba(139,92,246,0.8); border-color: rgba(139,92,246,0.6); }
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s cubic-bezier(0.19,1,0.22,1);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+.toggle--on .toggle-thumb { transform: translateX(20px); }
+
+/* Domain input */
+.domain-input-row { display: flex; gap: 8px; }
+.text-input {
+  flex: 1;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.text-input:focus { border-color: rgba(139,92,246,0.5); }
+.add-btn {
+  background: rgba(139,92,246,0.2);
+  border: 1px solid rgba(139,92,246,0.3);
+  border-radius: 8px;
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.add-btn:hover { background: rgba(139,92,246,0.35); }
+.domain-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.domain-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(139,92,246,0.1);
+  border: 1px solid rgba(139,92,246,0.2);
+  border-radius: 6px;
+  padding: 3px 8px 3px 10px;
+  font-size: 12px;
+  color: #a78bfa;
+}
+.domain-tag button {
+  background: none;
+  border: none;
+  color: rgba(167,139,250,0.5);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 1px;
+  transition: color 0.15s;
+}
+.domain-tag button:hover { color: rgba(167,139,250,0.9); }
+.no-exclusions { font-size: 12px; color: var(--text-muted); font-style: italic; }
+
+/* Danger zone */
+.danger-btn {
+  background: rgba(255,60,60,0.1);
+  border: 1px solid rgba(255,60,60,0.2);
+  border-radius: 8px;
+  color: rgba(255,120,120,0.8);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.danger-btn:hover { background: rgba(255,60,60,0.2); color: rgba(255,140,140,1); }
+.confirm-row { display: flex; align-items: center; gap: 10px; }
+.confirm-text { font-size: 13px; color: rgba(255,120,120,0.7); }
+.cancel-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.cancel-btn:hover { background: rgba(255,255,255,0.1); }

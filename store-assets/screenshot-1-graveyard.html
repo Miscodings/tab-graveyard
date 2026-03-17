@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Screenshot 1 — Graveyard</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06060d;--surface:#0d0d1a;--card:#111122;--card-h:#161630;
+  --border:rgba(139,92,246,.15);--border-h:rgba(139,92,246,.35);
+  --purple:#8b5cf6;--mint:#6ee7b7;
+  --t1:#e8e8f4;--t2:rgba(232,232,244,.5);--t3:rgba(232,232,244,.25);
+}
+html,body{width:1280px;height:800px;overflow:hidden;background:var(--bg);color:var(--t1);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:13px;
+  -webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse 60% 40% at 20% 10%,rgba(139,92,246,.09) 0%,transparent 60%),
+  radial-gradient(ellipse 40% 30% at 80% 80%,rgba(110,231,183,.06) 0%,transparent 60%);
+  pointer-events:none;z-index:0}
+
+.layout{display:flex;flex-direction:column;height:800px;position:relative;z-index:1}
+
+/* Header */
+.header{height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;
+  border-bottom:1px solid var(--border);background:rgba(13,13,26,.8);backdrop-filter:blur(12px);flex-shrink:0}
+.hlogo{font-size:26px}
+.htitle{font-size:18px;font-weight:700;letter-spacing:-.02em;
+  background:linear-gradient(135deg,#e8e8f4,#a78bfa);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text}
+.hcount{font-size:11px;color:var(--t3);margin-top:1px}
+.search{flex:1;max-width:440px;position:relative}
+.search input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(139,92,246,.3);
+  border-radius:10px;padding:9px 12px 9px 36px;color:var(--t1);font-size:13px;outline:none}
+.si{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.4;font-size:13px}
+.hbtn{margin-left:auto;background:none;border:1px solid var(--border);border-radius:8px;
+  color:var(--t2);font-size:16px;width:36px;height:36px;cursor:pointer;display:flex;
+  align-items:center;justify-content:center}
+
+/* Body */
+.body{display:flex;flex:1;overflow:hidden}
+
+/* Sidebar */
+.sidebar{width:220px;flex-shrink:0;background:rgba(13,13,26,.6);
+  border-right:1px solid var(--border);padding:16px 10px;overflow-y:auto}
+.sh{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--t3);padding:0 8px 8px}
+.si2{width:100%;display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:8px;
+  background:none;border:none;color:var(--t2);cursor:pointer;text-align:left;font-size:13px;margin-bottom:2px}
+.si2.active{background:rgba(139,92,246,.15);color:var(--purple)}
+.si2-icon{font-size:14px;flex-shrink:0}
+.si2-label{flex:1}
+.si2-count{font-size:11px;color:var(--t3);background:rgba(255,255,255,.06);
+  padding:1px 6px;border-radius:10px}
+.badge{display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:6px;font-size:9px;font-weight:700}
+
+/* Main */
+.main{flex:1;overflow-y:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:14px;position:relative;overflow:hidden}
+.card.sel{background:rgba(139,92,246,.08);border-color:rgba(139,92,246,.5);
+  box-shadow:0 0 0 1px rgba(139,92,246,.3),0 8px 24px rgba(0,0,0,.4)}
+.card::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(139,92,246,.05) 0%,transparent 60%);
+  opacity:0}
+.card.sel::before{opacity:1}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.fav{width:16px;height:16px;border-radius:3px;object-fit:cover;flex-shrink:0;
+  background:#1e1e3a;display:flex;align-items:center;justify-content:center;font-size:10px}
+.age{font-size:11px;color:var(--t3);margin-left:auto}
+.ct{font-size:13px;font-weight:600;color:var(--t1);line-height:1.4;margin-bottom:4px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cd{font-size:11px;color:var(--t3);margin-bottom:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cactions{display:flex;gap:6px}
+.cbtn{flex:1;padding:5px 8px;border-radius:6px;border:none;font-size:11px;font-weight:600;cursor:pointer}
+.cbtn-r{background:rgba(139,92,246,.2);color:var(--purple);border:1px solid rgba(139,92,246,.3)}
+.cbtn-d{background:rgba(255,80,80,.1);color:rgba(255,120,120,.7);border:1px solid rgba(255,80,80,.15)}
+
+/* Detail panel */
+.detail{width:300px;flex-shrink:0;border-left:1px solid var(--border);
+  background:rgba(13,13,26,.8);overflow-y:auto}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;
+  border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(13,13,26,.9)}
+.dt{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--t2)}
+.dc{background:none;border:none;color:var(--t3);font-size:20px;cursor:pointer}
+.dbody{padding:20px;display:flex;flex-direction:column;gap:18px}
+.dfr{display:flex;gap:12px;align-items:flex-start}
+.dfav{width:20px;height:20px;border-radius:4px;background:#1e1e3a;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:12px}
+.dpt{font-size:14px;font-weight:600;line-height:1.4;color:var(--t1);margin-bottom:4px}
+.durl{font-size:11px;color:var(--purple);text-decoration:none}
+.dmeta{display:flex;flex-direction:column;gap:8px}
+.mr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ml{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.07em}
+.mv{font-size:12px;color:var(--t2);text-align:right}
+.snap{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;padding:12px}
+.sl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin-bottom:8px}
+.st{font-size:11px;color:var(--t2);line-height:1.6;font-family:Georgia,serif;font-style:italic;
+  display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.da{display:flex;flex-direction:column;gap:8px}
+.dab{width:100%;padding:10px;border-radius:8px;border:none;font-size:13px;font-weight:600;cursor:pointer}
+.dab-r{background:linear-gradient(135deg,rgba(139,92,246,.9),rgba(109,40,217,.9));color:white}
+.dab-d{background:rgba(255,60,60,.08);color:rgba(255,100,100,.7);border:1px solid rgba(255,60,60,.15)}
+.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;border:1px solid}
+</style>
+</head>
+<body>
+<div class="layout">
+  <!-- Header -->
+  <div class="header">
+    <div class="hlogo">🦴</div>
+    <div><div class="htitle">Tab Graveyard</div><div class="hcount">47 spirits at rest</div></div>
+    <div class="search"><span class="si">🔍</span><input value="" placeholder="Search spirits…"/></div>
+    <div class="hbtn">⚙</div>
+  </div>
+
+  <div class="body">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sh">Clusters</div>
+      <button class="si2 active">
+        <span class="si2-icon">💀</span>
+        <span class="si2-label">All spirits</span>
+        <span class="si2-count">47</span>
+      </button>
+      <button class="si2">
+        <span class="si2-icon"><span class="badge" style="background:rgba(124,58,237,.2);border:1px solid rgba(124,58,237,.4);color:#a78bfa">RC</span></span>
+        <span class="si2-label">React Tutorials</span>
+        <span class="si2-count">12</span>
+      </button>
+      <button class="si2">
+        <span class="si2-icon"><span class="badge" style="background:rgba(8,145,178,.2);border:1px solid rgba(8,145,178,.4);color:#38bdf8">TP</span></span>
+        <span class="si2-label">Trip Planning</span>
+        <span class="si2-count">8</span>
+      </button>
+      <button class="si2">
+        <span class="si2-icon"><span class="badge" style="background:rgba(5,150,105,.2);border:1px solid rgba(5,150,105,.4);color:#34d399">MR</span></span>
+        <span class="si2-label">Medical Research</span>
+        <span class="si2-count">6</span>
+      </button>
+      <button class="si2">
+        <span class="si2-icon"><span class="badge" style="background:rgba(217,119,6,.2);border:1px solid rgba(217,119,6,.4);color:#fbbf24">NA</span></span>
+        <span class="si2-label">News Articles</span>
+        <span class="si2-count">11</span>
+      </button>
+      <button class="si2">
+        <span class="si2-icon"><span class="badge" style="background:rgba(219,39,119,.2);border:1px solid rgba(219,39,119,.4);color:#f472b6">CK</span></span>
+        <span class="si2-label">Cooking</span>
+        <span class="si2-count">7</span>
+      </button>
+      <button class="si2">
+        <span class="si2-icon">🌫</span>
+        <span class="si2-label">Unclustered</span>
+        <span class="si2-count">3</span>
+      </button>
+    </div>
+
+    <!-- Grid -->
+    <div class="main">
+      <div class="grid">
+        <!-- Card 1 - selected -->
+        <div class="card sel">
+          <div class="ch"><div class="fav">⚛</div><span class="age">2d ago</span></div>
+          <div class="ct">Understanding React Server Components</div>
+          <div class="cd">vercel.com</div>
+          <div class="cactions"><button class="cbtn cbtn-r">Restore</button><button class="cbtn cbtn-d">Delete</button></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="fav">📦</div><span class="age">4d ago</span></div>
+          <div class="ct">React Query vs SWR: Data Fetching Compared</div>
+          <div class="cd">dev.to</div>
+          <div class="cactions"><button class="cbtn cbtn-r">Restore</button><button class="cbtn cbtn-d">Delete</button></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="fav">✈</div><span class="age">3d ago</span></div>
+          <div class="ct">Tokyo 7-Day Itinerary — r/JapanTravel</div>
+          <div class="cd">reddit.com</div>
+          <div class="cactions"><button class="cbtn cbtn-r">Restore</button><button class="cbtn cbtn-d">Delete</button></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="fav">🗞</div><span class="age">1d ago</span></div>
+          <div class="ct">AI in 2025: Everything That Changed — MIT Technology Review</div>
+          <div class="cd">technologyreview.com</div>
+          <div class="cactions"><button class="cbtn cbtn-r">Restore</button><button class="cbtn cbtn-d">Delete</button></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="fav">💊</div><span class="age">2w ago</span></div>
+          <div class="ct">Vitamin D Deficiency: Symptoms, Causes, Treatment</div>
+          <div class="cd">mayoclinic.org</div>
+          <div class="cactions"><button class="cbtn cbtn-r">Restore</button><button class="cbtn cbtn-d">Delete</button></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="fav">🍞</div><span class="age">1w ago</span></div>
+          <div class="ct">The Best Sourdough Starter Guide for Beginners</div>
+          <div class="cd">seriouseats.com</div>
+          <div class="cactions"><button class="cbtn cbtn-r">Restore</button><button class="cbtn cbtn-d">Delete</button></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="fav">⚛</div><span class="age">1w ago</span></div>
+          <div class="ct">useTransition and useDeferredValue — React Docs</div>
+          <div class="cd">react.dev</div>
+          <div class="cactions"><button class="cbtn cbtn-r">Restore</button><button class="cbtn cbtn-d">Delete</button></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="fav">🏨</div><span class="age">5d ago</span></div>
+          <div class="ct">Best Airbnbs in Kyoto 2025 — Unique Stays</div>
+          <div class="cd">airbnb.com</div>
+          <div class="cactions"><button class="cbtn cbtn-r">Restore</button><button class="cbtn cbtn-d">Delete</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail panel -->
+    <div class="detail">
+      <div class="dh"><span class="dt">Tab Details</span><button class="dc">×</button></div>
+      <div class="dbody">
+        <div class="dfr">
+          <div class="dfav">⚛</div>
+          <div>
+            <div class="dpt">Understanding React Server Components</div>
+            <a class="durl">vercel.com</a>
+          </div>
+        </div>
+        <div class="dmeta">
+          <div class="mr"><span class="ml">Archived</span><span class="mv">Mar 15, 2025</span></div>
+          <div class="mr"><span class="ml">Last visited</span><span class="mv">2 days ago</span></div>
+          <div class="mr"><span class="ml">Cluster</span>
+            <span class="pill" style="background:rgba(124,58,237,.15);color:#a78bfa;border-color:rgba(124,58,237,.3)">React Tutorials</span>
+          </div>
+        </div>
+        <div class="snap">
+          <div class="sl">Page snapshot</div>
+          <div class="st">React Server Components allow you to write UI that can be rendered and optionally cached on the server. The work is split by route segments, and the page is progressively streamed to the client. There are three subsets of React components: Server, Client, and Shared. Server Components render on the server and can directly access databases, file systems, or internal APIs without exposing credentials to the client...</div>
+        </div>
+        <div class="da">
+          <button class="dab dab-r">↩ Restore Tab</button>
+          <button class="dab dab-d">Delete Forever</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

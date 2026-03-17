@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Screenshot 3 — Popup</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:800px;overflow:hidden;
+  background:linear-gradient(135deg,#06060d 0%,#0d0820 50%,#06060d 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(139,92,246,.12) 0%,transparent 70%);
+  pointer-events:none}
+.scene{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:60px}
+
+/* Popup window chrome */
+.window{border-radius:16px;overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);width:320px}
+.titlebar{background:#1a1a2e;padding:10px 14px;display:flex;align-items:center;gap:8px}
+.tbtns{display:flex;gap:6px}
+.tbbtn{width:12px;height:12px;border-radius:50%}
+.tb-r{background:#ff5f57}.tb-y{background:#ffbd2e}.tb-g{background:#28c840}
+.tb-title{flex:1;text-align:center;font-size:11px;color:rgba(255,255,255,.25)}
+.popup{background:#0a0a0f;padding:20px 18px 16px;display:flex;flex-direction:column;gap:16px}
+
+.popup-header{display:flex;align-items:center;gap:12px}
+.logo{font-size:28px}
+.popup-title{font-size:16px;font-weight:700;color:#e8e8f0;letter-spacing:-.01em}
+.popup-subtitle{font-size:10px;color:rgba(255,255,255,.25);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat-card{border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px;border:1px solid}
+.sc-p{background:rgba(139,92,246,.06);border-color:rgba(139,92,246,.25)}
+.sc-m{background:rgba(110,231,183,.04);border-color:rgba(110,231,183,.18)}
+.stat-value{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.sc-p .stat-value{color:#a78bfa}
+.sc-m .stat-value{color:#6ee7b7}
+.stat-label{font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.08em}
+
+.oldest{font-size:11px;color:rgba(255,255,255,.2);text-align:center;font-style:italic}
+
+.actions{display:flex;flex-direction:column;gap:8px}
+.btn{width:100%;padding:10px 16px;border-radius:10px;border:none;font-size:13px;
+  font-weight:600;cursor:pointer;letter-spacing:.01em}
+.btn-primary{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:white;
+  box-shadow:0 4px 12px rgba(124,58,237,.35)}
+.btn-secondary{background:rgba(255,255,255,.06);color:rgba(255,255,255,.65);
+  border:1px solid rgba(255,255,255,.08)}
+.footer{text-align:center;padding-top:4px;border-top:1px solid rgba(255,255,255,.05)}
+.link-btn{background:none;border:none;color:rgba(255,255,255,.22);font-size:11px;
+  cursor:pointer;text-transform:uppercase;letter-spacing:.08em}
+
+/* Label beside popup */
+.label-block{display:flex;flex-direction:column;gap:24px;max-width:340px}
+.feature{display:flex;gap:14px;align-items:flex-start}
+.f-icon{font-size:24px;flex-shrink:0;margin-top:2px}
+.f-title{font-size:15px;font-weight:700;color:#e8e8f4;margin-bottom:4px}
+.f-desc{font-size:13px;color:rgba(232,232,244,.45);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="label-block">
+    <div class="feature">
+      <div class="f-icon">📊</div>
+      <div>
+        <div class="f-title">Your archive at a glance</div>
+        <div class="f-desc">Instant stats — total archived, topic clusters, this week's activity, and restored tabs.</div>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="f-icon">📦</div>
+      <div>
+        <div class="f-title">Archive stale tabs on demand</div>
+        <div class="f-desc">Don't want to wait for the hourly check? Hit the button and archive everything overdue right now.</div>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="f-icon">🦴</div>
+      <div>
+        <div class="f-title">Jump straight to the graveyard</div>
+        <div class="f-desc">Browse, search, and restore any archived tab in the full graveyard view.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="window">
+    <div class="titlebar">
+      <div class="tbtns"><div class="tbbtn tb-r"></div><div class="tbbtn tb-y"></div><div class="tbbtn tb-g"></div></div>
+      <div class="tb-title">Tab Graveyard</div>
+    </div>
+    <div class="popup">
+      <div class="popup-header">
+        <span class="logo">🦴</span>
+        <div>
+          <div class="popup-title">Tab Graveyard</div>
+          <div class="popup-subtitle">Archive • Forget • Restore</div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card sc-p"><span class="stat-value">47</span><span class="stat-label">Archived</span></div>
+        <div class="stat-card sc-m"><span class="stat-value">8</span><span class="stat-label">Clusters</span></div>
+        <div class="stat-card sc-p"><span class="stat-value">6</span><span class="stat-label">This Week</span></div>
+        <div class="stat-card sc-m"><span class="stat-value">1</span><span class="stat-label">Restored</span></div>
+      </div>
+      <div class="oldest">Oldest archived 3 months ago</div>
+      <div class="actions">
+        <button class="btn btn-primary">Open Graveyard</button>
+        <button class="btn btn-secondary">Archive Stale Tabs</button>
+      </div>
+      <div class="footer"><button class="link-btn">Settings</button></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+.output/
+dist/
+
+# WXT generated types
+.wxt/
+
+# AI model files (large binary — run `npm run download-model` to fetch)
+public/models/
+
+# Local tool config
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*

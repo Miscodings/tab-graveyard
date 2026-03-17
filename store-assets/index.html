@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tab Graveyard — Privacy Policy</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#07070f;--surface:#0e0e1c;--border:rgba(139,92,246,.15);--purple:#8b5cf6;
+  --t1:#e8e8f4;--t2:rgba(232,232,244,.55);--t3:rgba(232,232,244,.28)}
+body{background:var(--bg);color:var(--t1);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  min-height:100vh;padding:0 16px}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(139,92,246,.08) 0%,transparent 60%);
+  pointer-events:none}
+.page{max-width:720px;margin:0 auto;padding:60px 0 100px;position:relative;z-index:1}
+
+/* Header */
+.header{text-align:center;margin-bottom:60px}
+.logo{font-size:48px;margin-bottom:16px}
+h1{font-size:28px;font-weight:700;letter-spacing:-.02em;
+  background:linear-gradient(135deg,#e8e8f4,#a78bfa);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.tagline{font-size:15px;color:var(--t3)}
+.updated{font-size:12px;color:var(--t3);margin-top:6px}
+
+/* TL;DR box */
+.tldr{background:rgba(110,231,183,.05);border:1px solid rgba(110,231,183,.2);
+  border-radius:14px;padding:24px 28px;margin-bottom:48px}
+.tldr-title{font-size:14px;font-weight:700;color:#6ee7b7;text-transform:uppercase;
+  letter-spacing:.08em;margin-bottom:12px}
+.tldr ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.tldr li{font-size:14px;color:rgba(232,232,244,.7);display:flex;align-items:flex-start;gap:10px}
+.tldr li::before{content:'✓';color:#6ee7b7;font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* Sections */
+.section{margin-bottom:40px}
+h2{font-size:18px;font-weight:700;color:var(--t1);margin-bottom:16px;
+  padding-bottom:10px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px}
+p{color:var(--t2);margin-bottom:14px}
+ul.regular{color:var(--t2);padding-left:20px;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+ul.regular li{font-size:14px}
+.highlight{background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.2);
+  border-radius:10px;padding:16px 20px;margin:16px 0}
+.highlight p{margin:0;font-size:14px}
+strong{color:var(--t1);font-weight:600}
+a{color:var(--purple);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Contact */
+.contact{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 28px;margin-top:48px}
+.contact h3{font-size:15px;font-weight:700;margin-bottom:8px}
+.contact p{font-size:13px;color:var(--t3);margin:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="logo">🦴</div>
+    <h1>Privacy Policy</h1>
+    <div class="tagline">Tab Graveyard Chrome Extension</div>
+    <div class="updated">Last updated: March 2025</div>
+  </div>
+
+  <div class="tldr">
+    <div class="tldr-title">TL;DR — The short version</div>
+    <ul>
+      <li>Everything runs locally on your device. Nothing leaves your computer.</li>
+      <li>We don't collect, store, or transmit your browsing history.</li>
+      <li>We don't have servers. There is no backend. Zero telemetry.</li>
+      <li>The only network request is a one-time AI model download (~25 MB) from Hugging Face.</li>
+      <li>Your tab data and page content stay in your browser's local storage forever.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>1. What data Tab Graveyard accesses</h2>
+    <p>To function, Tab Graveyard reads the following information from your browser:</p>
+    <ul class="regular">
+      <li><strong>Tab URLs and titles</strong> — used to track staleness and display archived tabs</li>
+      <li><strong>Tab favicons</strong> — displayed alongside archived tab titles</li>
+      <li><strong>Page text content</strong> — extracted at archive time to create a local snapshot and AI embedding</li>
+      <li><strong>Last accessed timestamps</strong> — used to determine which tabs are stale</li>
+    </ul>
+    <div class="highlight">
+      <p>⚡ <strong>All of this data is stored exclusively in your browser's local IndexedDB storage.</strong> It never leaves your device and is never sent to any server, including ours.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>2. What data we do NOT collect</h2>
+    <ul class="regular">
+      <li>We do not collect your browsing history</li>
+      <li>We do not collect page content, URLs, or tab titles</li>
+      <li>We do not collect analytics, usage statistics, or crash reports</li>
+      <li>We do not collect any personally identifiable information</li>
+      <li>We do not use cookies or tracking pixels</li>
+    </ul>
+    <p>There is no account, no login, no sign-up, and no "cloud sync." The extension has no backend infrastructure at all.</p>
+  </div>
+
+  <div class="section">
+    <h2>3. The AI model and network requests</h2>
+    <p>Tab Graveyard uses a local AI model (<strong>all-MiniLM-L6-v2</strong>) to generate semantic embeddings of archived pages. This model runs entirely inside your browser using WebAssembly — no data is sent to any AI provider.</p>
+    <p>The only external network request the extension makes is a <strong>one-time download of the model files (~25 MB)</strong> from Hugging Face (<a href="https://huggingface.co" target="_blank">huggingface.co</a>) when you first install or set up the extension. After that, the model is cached locally and no further downloads occur.</p>
+    <p>No page content, embeddings, or queries are ever sent to Hugging Face or any other service.</p>
+  </div>
+
+  <div class="section">
+    <h2>4. Local storage</h2>
+    <p>All extension data is stored locally in your browser using:</p>
+    <ul class="regular">
+      <li><strong>IndexedDB</strong> — stores archived tab records, page snapshots (LZ-compressed), AI embeddings, and topic clusters</li>
+      <li><strong>chrome.storage.local</strong> — stores your settings and tab visit timestamps</li>
+    </ul>
+    <p>This data persists until you clear it via the extension's Settings page ("Clear All"), or until you uninstall the extension. Uninstalling Chrome or clearing browser data will also remove it.</p>
+  </div>
+
+  <div class="section">
+    <h2>5. Permissions explained</h2>
+    <ul class="regular">
+      <li><strong>tabs</strong> — Read tab URLs and titles to detect stale tabs and display them in the graveyard</li>
+      <li><strong>&lt;all_urls&gt;</strong> — Inject a content script to extract page text for snapshots and to display the Ghost Engine banner</li>
+      <li><strong>storage</strong> — Save settings and tab visit timestamps locally</li>
+      <li><strong>alarms</strong> — Run a background check every hour for stale tabs</li>
+      <li><strong>notifications</strong> — Display the optional weekly digest notification</li>
+      <li><strong>offscreen</strong> — Run the AI model in an isolated browser context</li>
+      <li><strong>unlimitedStorage</strong> — Store many tab snapshots and AI embeddings without hitting the default storage quota</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>6. Third-party services</h2>
+    <p>Tab Graveyard does not integrate with any third-party analytics, advertising, or tracking services. The only third-party component is the <strong>all-MiniLM-L6-v2 model</strong> from Hugging Face, which is downloaded once and then runs locally — Hugging Face receives a standard HTTP download request for the model files, just like downloading any file from the internet. No query data or user information is shared.</p>
+  </div>
+
+  <div class="section">
+    <h2>7. Children's privacy</h2>
+    <p>Tab Graveyard does not knowingly collect any personal information from children under 13. The extension does not collect any personal information from anyone.</p>
+  </div>
+
+  <div class="section">
+    <h2>8. Changes to this policy</h2>
+    <p>If this privacy policy changes in a material way, the updated policy will be published at this URL and the version date at the top will be updated. Since no personal data is collected, substantive changes are unlikely.</p>
+  </div>
+
+  <div class="contact">
+    <h3>Questions?</h3>
+    <p>If you have any questions about this privacy policy, open an issue on the GitHub repository or contact the developer directly.</p>
+  </div>
+</div>
+</body>
+</html>
